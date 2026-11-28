@@ -1,0 +1,32 @@
+$ duplicate-finder scan -d Downloads
+
+🔍 Scanning: ~/demo/Downloads
+   Found 2 duplicate groups
+
+📊 Summary:
+   Duplicate files: 3
+   Space wasted: 52.0 B
+
+   Groups:
+   Group 1
+     ~/demo/Downloads/budget (copy).xlsx
+     ~/demo/Downloads/budget.xlsx
+     ~/demo/Downloads/old/budget-final.xlsx
+   Group 2
+     ~/demo/Downloads/old/IMG_0001.jpg
+     ~/demo/Downloads/photo.jpg
+
+$ duplicate-finder clean -d Downloads --dry-run
+
+🧹 Cleanup Summary:
+   Files to clean: 3
+   Space to free: 52.0 B
+
+   Keep: ~/demo/Downloads/budget (copy).xlsx
+   Remove: ~/demo/Downloads/budget.xlsx
+   Remove: ~/demo/Downloads/old/budget-final.xlsx
+
+   Keep: ~/demo/Downloads/photo.jpg
+   Remove: ~/demo/Downloads/old/IMG_0001.jpg
+
+   Dry run - no files were changed
