@@ -1,3 +1,33 @@
+# Duplicate Finder
+
+[![CI](https://github.com/Master-626/duplicate-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/Master-626/duplicate-finder/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+
+**Find the duplicate files hiding in a folder, see how much space they waste, and clean them up safely.**
+
+`duplicate-finder` looks through a directory, groups files that have the same size and the same content hash, and shows you which copies are redundant. `clean --dry-run` previews what would be removed; `--backup-dir` moves the extra copies somewhere else instead of deleting them. Hard links and symlinks are handled so your only copy is never removed.
+
+![Real output of duplicate-finder: a scan that finds two duplicate groups, then a dry-run cleanup that keeps one copy of each.](docs/demo.svg)
+
+<sub>Real output from a sample folder, produced by [`docs/generate_demo.py`](docs/generate_demo.py).</sub>
+
+## Quick start
+
+Python 3.8+. Install from source (no PyPI release):
+
+```bash
+git clone https://github.com/Master-626/duplicate-finder.git
+cd duplicate-finder
+pip install .
+
+duplicate-finder scan -d ~/Downloads                              # 1. list duplicate groups
+duplicate-finder clean -d ~/Downloads --dry-run                   # 2. preview, nothing changes
+duplicate-finder clean -d ~/Downloads --backup-dir ~/dup-backup   # 3. move extra copies out
+```
+
+> `clean` without `--dry-run` or `--backup-dir` **permanently deletes** the extra copies. Preview first.
+
 ## 中文摘要
 
 `duplicate-finder` 在目录里按文件大小和内容哈希找出重复文件。先看清单，再把多余副本备份到扫描目录之外，或明确删除。硬链接只是同一个文件的另一个名字，不算额外副本，也不会为了“去重”被删掉。两条路径如果其实指向同一份数据（重复传入同一路径，或经过目录符号链接），清理时不会把唯一的那份删掉。
@@ -13,10 +43,7 @@ ruff check .
 
 请先使用 `--dry-run`。不带 `--backup-dir` 或 `--dry-run` 的 `clean` 会永久删除多余副本。完整说明见下文。
 
-# Duplicate Finder
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 
 Find duplicate-file candidates by size and hash. Preview every path, then back up
 copies or explicitly run permanent deletion.
